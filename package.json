@@ -1,16 +1,47 @@
 {
   "name": "@quantumshield/sdk",
   "version": "0.1.0",
-  "description": "QuantumShield L2 — Post-Quantum Smart Account SDK",
+  "description": "QuantumShield L2 — Post-Quantum Smart Account SDK (ML-DSA-65 + ERC-4337)",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
   },
+  "keywords": [
+    "quantum",
+    "post-quantum",
+    "ml-dsa",
+    "fips-204",
+    "ethereum",
+    "erc-4337",
+    "account-abstraction",
+    "layer2",
+    "op-stack",
+    "smart-account"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liveplex-cpu/quantumshield-l2.git",
+    "directory": "sdk"
+  },
+  "homepage": "https://github.com/liveplex-cpu/quantumshield-l2#readme",
+  "author": "QuantumShield",
   "dependencies": {
     "@noble/post-quantum": "^0.5.4",
     "ethers": "^6.13.0"
