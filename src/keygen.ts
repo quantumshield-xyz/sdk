@@ -43,7 +43,7 @@ export function generateMLDSAKeyPair(): MLDSAKeyPair {
  * @returns 서명 (3309B)
  */
 export function signMLDSA(secretKey: Uint8Array, message: Uint8Array): Uint8Array {
-  const sig = ml_dsa65.sign(secretKey, message);
+  const sig = ml_dsa65.sign(message, secretKey);
 
   if (sig.length !== MLDSA_SIG_SIZE) {
     throw new Error(`ML-DSA sig size mismatch: expected ${MLDSA_SIG_SIZE}, got ${sig.length}`);
@@ -60,7 +60,7 @@ export function signMLDSA(secretKey: Uint8Array, message: Uint8Array): Uint8Arra
  * @returns 유효 여부
  */
 export function verifyMLDSA(publicKey: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean {
-  return ml_dsa65.verify(publicKey, message, signature);
+  return ml_dsa65.verify(signature, message, publicKey);
 }
 
 /**
