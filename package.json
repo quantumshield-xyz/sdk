@@ -1,5 +1,5 @@
 {
-  "name": "@quantumshield/sdk",
+  "name": "@liveplex-cpu/quantumshield-sdk",
   "version": "0.1.0",
   "description": "QuantumShield L2 — Post-Quantum Smart Account SDK (ML-DSA-65 + ERC-4337)",
   "type": "module",
@@ -54,5 +54,8 @@
   "engines": {
     "node": ">=20"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }
