@@ -75,7 +75,7 @@ export function signPQCOnly(
  * @returns version(1) + ecdsaSig(65) [+ whitelistData] = 66B+
  */
 export async function signSessionKey(
-  sessionWallet: ethers.Wallet,
+  sessionWallet: ethers.Wallet | ethers.HDNodeWallet,
   userOpHash: Uint8Array,
   whitelistAddresses?: string[],
 ): Promise<Uint8Array> {
@@ -85,7 +85,7 @@ export async function signSessionKey(
   );
 
   // 2) 화이트리스트 데이터 (있으면 추가)
-  let wlData = new Uint8Array(0);
+  let wlData: Uint8Array = new Uint8Array(0);
   if (whitelistAddresses && whitelistAddresses.length > 0) {
     // abi.encodePacked(address[]) — 각 주소 32바이트 패딩
     wlData = ethers.getBytes(

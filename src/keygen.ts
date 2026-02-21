@@ -13,7 +13,7 @@ export interface MLDSAKeyPair {
 }
 
 export interface QuantumShieldKeySet {
-  ecdsaWallet: ethers.Wallet;      // ECDSA 키쌍 (secp256k1)
+  ecdsaWallet: ethers.Wallet | ethers.HDNodeWallet; // ECDSA 키쌍 (secp256k1)
   mldsaKeyPair: MLDSAKeyPair;      // ML-DSA-65 키쌍
   ecdsaAddress: string;             // ECDSA 주소
   mldsaPubKeyHex: string;           // ML-DSA 공개키 hex

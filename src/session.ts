@@ -20,7 +20,7 @@ export interface SessionKeyConfig {
 }
 
 export interface SessionKeyBundle {
-  wallet: ethers.Wallet;     // Session Key 지갑
+  wallet: ethers.Wallet | ethers.HDNodeWallet; // Session Key 지갑
   config: SessionKeyConfig;  // 등록 설정
   address: string;           // Session Key 주소
 }

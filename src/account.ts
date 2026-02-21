@@ -60,7 +60,7 @@ export async function createAccount(
   }
 
   // 이벤트 파싱 실패 시 getAddress로 계산
-  return factory.getAddress(ownerAddress, salt);
+  return factory.getFunction("getAddress")(ownerAddress, salt);
 }
 
 /**
@@ -73,7 +73,7 @@ export async function getAccountAddress(
   provider: ethers.Provider,
 ): Promise<string> {
   const factory = new ethers.Contract(factoryAddress, FACTORY_ABI, provider);
-  return factory.getAddress(ownerAddress, salt);
+  return factory.getFunction("getAddress")(ownerAddress, salt);
 }
 
 /**
