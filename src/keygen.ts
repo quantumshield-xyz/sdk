@@ -3,7 +3,7 @@
 // @noble/post-quantum 라이브러리 사용 (NIST FIPS 204 준수)
 // ML-DSA-65: PublicKey=1952B, PrivateKey=4032B, Signature=3309B
 
-import { ml_dsa65 } from "@noble/post-quantum/ml-dsa";
+import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
 import { ethers } from "ethers";
 import { MLDSA_PUBKEY_SIZE, MLDSA_PRIVKEY_SIZE, MLDSA_SIG_SIZE } from "./constants.js";
 
