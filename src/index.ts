@@ -1,13 +1,16 @@
 // QuantumShield SDK — 공개 API
 
-// 키 생성
+// 키 생성 + KeyStore
 export {
   generateMLDSAKeyPair,
   signMLDSA,
   verifyMLDSA,
   generateKeySet,
+  exportKeyStore,
+  importKeyStore,
   type MLDSAKeyPair,
   type QuantumShieldKeySet,
+  type KeyStoreData,
 } from "./keygen.js";
 
 // 서명
